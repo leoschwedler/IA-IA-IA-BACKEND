@@ -1,0 +1,23 @@
+name: iaiaia-backend
+
+services:
+  postgres:
+    image: postgres:19.0
+    container_name: iaiaia-postgres
+    restart: unless-stopped
+    # Define POSTGRES_USER, POSTGRES_PASSWORD e POSTGRES_DB.
+    env_file: .env.development
+    ports:
+      # Só aceita conexões da própria máquina.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Desde a versão 18, a imagem guarda os dados em /var/lib/postgresql.
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
