@@ -25,6 +25,10 @@ jobs:
           java-version: 21
           cache: maven
 
+      # O .env.development não vai para o git; aqui ele é criado com uma senha só do CI.
+      - name: Criar o .env.development
+        run: sed 's/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=ci/' .env.example > .env.development
+
       - name: Subir o PostgreSQL
         run: docker compose up -d --wait
 

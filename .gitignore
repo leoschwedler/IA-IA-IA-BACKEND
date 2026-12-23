@@ -34,5 +34,4 @@ build/
 
 ### Credenciais ###
 .env*
-!.env.development
 !.env.example
