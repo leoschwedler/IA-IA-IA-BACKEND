@@ -1,0 +1,18 @@
+package com.iaiaia.backend.exception;
+
+import org.springframework.http.HttpStatus;
+
+import lombok.Getter;
+
+/** Erro esperado de uma regra de negócio. A mensagem é enviada ao cliente. */
+@Getter
+public class ApiException extends RuntimeException {
+
+	private final HttpStatus status;
+
+	public ApiException(HttpStatus status, String message) {
+		super(message);
+		this.status = status;
+	}
+
+}
