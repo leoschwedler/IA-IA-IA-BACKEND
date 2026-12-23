@@ -25,10 +25,6 @@ jobs:
           java-version: 21
           cache: maven
 
-      # Banco descartável, só desta execução: a senha não é um segredo.
-      - name: Criar .env.development
-        run: sed 's/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=ci/' .env.example > .env.development
-
       - name: Subir o PostgreSQL
         run: docker compose up -d --wait
 

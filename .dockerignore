@@ -1,0 +1,4 @@
+# Envia para o build só o que o Dockerfile usa. As credenciais ficam de fora.
+*
+!pom.xml
+!src
