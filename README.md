@@ -2,6 +2,12 @@
 
 API em Spring Boot com PostgreSQL. Precisa de Java 21 ou mais novo e do Docker.
 
+Na primeira vez, crie o arquivo de credenciais e preencha a senha do banco local (ele não vai para o git):
+
+```bash
+cp .env.example .env.development
+```
+
 Rode os comandos dentro desta pasta:
 
 ```bash

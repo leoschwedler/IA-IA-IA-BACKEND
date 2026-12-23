@@ -75,10 +75,10 @@ Use a rota `status` como modelo ao criar uma nova.
 
 ## Credenciais
 
-- As do banco local ficam em `.env.development`, lido pelo Docker Compose e pelo Spring. Ele vai para o git de propósito, porque só vale para o banco da máquina de quem desenvolve.
-- Nunca coloque nele senha de produção, chave de API ou qualquer credencial real. Em produção, os valores vêm de variáveis de ambiente, que têm prioridade sobre o arquivo.
-- O `.env.example` também vai para o git: é o modelo, com as mesmas variáveis e a senha vazia. Ao criar uma variável, inclua-a nos dois arquivos.
-- Qualquer outro `.env*` continua fora do git.
+- As do banco local ficam em `.env.development`, lido pelo Docker Compose e pelo Spring. Ele não vai para o git: cada pessoa cria o seu a partir do `.env.example`.
+- O `.env.example` é o único `.env*` que vai para o git: tem as mesmas variáveis, com a senha vazia. Ao criar uma variável, inclua-a nos dois arquivos.
+- Nunca coloque senha, chave de API ou qualquer credencial real no `.env.example`. Em produção, os valores vêm de variáveis de ambiente, que têm prioridade sobre o arquivo.
+- O `Gate remoto` cria o próprio `.env.development` a partir do `.env.example`.
 
 ## Convenções de trabalho
 
